@@ -51,6 +51,7 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.PhoneInTalk
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SettingsPhone
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -123,6 +124,7 @@ fun HomeScreen(
     onOpenFullScreenIntentSettings: () -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
     onOpenAppDetailsSettings: () -> Unit,
+    onOpenSystemCallSettings: () -> Unit,
     onOpenConsultationRecords: () -> Unit,
     onOpenRecord: (Long) -> Unit,
     onOpenPrompts: () -> Unit,
@@ -299,7 +301,8 @@ fun HomeScreen(
                     },
                     onImportAudio = {
                         audioPickerLauncher.launch(arrayOf("audio/*"))
-                    }
+                    },
+                    onOpenSystemCallSettings = onOpenSystemCallSettings
                 )
             }
 
@@ -860,7 +863,8 @@ private fun RecordingControlCard(
     onToggleSpeaker: () -> Unit,
     onDialWithRecord: () -> Unit,
     onDialWithoutRecord: () -> Unit,
-    onImportAudio: () -> Unit
+    onImportAudio: () -> Unit,
+    onOpenSystemCallSettings: () -> Unit
 ) {
     var showDialpad by remember { mutableStateOf(false) }
 
@@ -1031,6 +1035,19 @@ private fun RecordingControlCard(
                         Spacer(Modifier.width(6.dp))
                         Text("匯入錄音檔")
                     }
+                }
+
+                OutlinedButton(
+                    onClick = onOpenSystemCallSettings,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.SettingsPhone,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("系統通話設定（來電轉接／插播）")
                 }
 
                 if (recordingState.errorMessage != null) {

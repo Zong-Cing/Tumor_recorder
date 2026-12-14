@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.SettingsPhone
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -76,6 +77,8 @@ fun SettingsScreen(
     onRequestDefaultDialer: () -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
     onOpenAppDetailsSettings: () -> Unit,
+    onOpenSystemCallSettings: () -> Unit,
+    onOpenPhoneAccountSettings: () -> Unit,
     onOpenPrompts: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -148,6 +151,32 @@ fun SettingsScreen(
                         Text("設為系統預設電話 App")
                     }
                 }
+
+                OutlinedButton(
+                    onClick = onOpenSystemCallSettings,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.SettingsPhone,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("系統通話設定（來電轉接／插播）")
+                }
+
+                OutlinedButton(
+                    onClick = onOpenPhoneAccountSettings,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("SIM 通話帳戶設定（雙卡選擇門號）")
+                }
+
+                Text(
+                    text = "設為預設電話後，原廠電話 App 會隱藏選單；您可直接點上方按鈕開啟系統電信設定（來電轉接、插播、雙卡門號），無須切換回原廠電話。",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),

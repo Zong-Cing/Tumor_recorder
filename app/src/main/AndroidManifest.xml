@@ -20,6 +20,18 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <queries>
+        <intent>
+            <action android:name="android.telecom.action.SHOW_CALL_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.telecom.action.CHANGE_PHONE_ACCOUNTS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.CALL_SETTINGS" />
+        </intent>
+    </queries>
+
     <application
         android:name=".TumorRecorderApp"
         android:allowBackup="false"

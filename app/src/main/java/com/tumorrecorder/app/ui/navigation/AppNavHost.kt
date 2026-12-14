@@ -46,6 +46,8 @@ fun AppNavHost(
     onOpenFullScreenIntentSettings: () -> Unit,
     onOpenAccessibilitySettings: () -> Unit,
     onOpenAppDetailsSettings: () -> Unit,
+    onOpenSystemCallSettings: () -> Unit,
+    onOpenPhoneAccountSettings: () -> Unit,
     onOpenConsultationRecords: () -> Unit
 ) {
     val navController = rememberNavController()
@@ -86,6 +88,7 @@ fun AppNavHost(
                 onOpenFullScreenIntentSettings = onOpenFullScreenIntentSettings,
                 onOpenAccessibilitySettings = onOpenAccessibilitySettings,
                 onOpenAppDetailsSettings = onOpenAppDetailsSettings,
+                onOpenSystemCallSettings = onOpenSystemCallSettings,
                 onOpenConsultationRecords = onOpenConsultationRecords,
                 onOpenRecord = { id -> navController.navigate(Routes.detail(id)) },
                 onOpenPrompts = { navController.navigate(Routes.PROMPTS) },
@@ -117,6 +120,8 @@ fun AppNavHost(
                 onRequestDefaultDialer = onRequestDefaultDialer,
                 onOpenAccessibilitySettings = onOpenAccessibilitySettings,
                 onOpenAppDetailsSettings = onOpenAppDetailsSettings,
+                onOpenSystemCallSettings = onOpenSystemCallSettings,
+                onOpenPhoneAccountSettings = onOpenPhoneAccountSettings,
                 onOpenPrompts = { navController.navigate(Routes.PROMPTS) },
                 onBack = { navController.popBackStack() }
             )

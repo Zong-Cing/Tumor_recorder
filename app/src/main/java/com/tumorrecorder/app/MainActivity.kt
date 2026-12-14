@@ -21,6 +21,7 @@ import com.tumorrecorder.app.service.CallRecorderAccessibilityService
 import com.tumorrecorder.app.service.CallRecordingService
 import com.tumorrecorder.app.ui.navigation.AppNavHost
 import com.tumorrecorder.app.ui.theme.TumorRecorderTheme
+import com.tumorrecorder.app.util.SystemCallSettingsNavigator
 
 class MainActivity : ComponentActivity() {
 
@@ -71,6 +72,12 @@ class MainActivity : ComponentActivity() {
                     onOpenFullScreenIntentSettings = { openFullScreenIntentSettings() },
                     onOpenAccessibilitySettings = { openAccessibilitySettings() },
                     onOpenAppDetailsSettings = { openAppDetailsSettings() },
+                    onOpenSystemCallSettings = {
+                        SystemCallSettingsNavigator.openCallForwardingAndCallSettings(this)
+                    },
+                    onOpenPhoneAccountSettings = {
+                        SystemCallSettingsNavigator.openPhoneAccountSettings(this)
+                    },
                     onOpenConsultationRecords = {
                         startActivity(Intent(this, com.tumorrecorder.app.ui.records.ConsultationRecordsActivity::class.java))
                     }
